@@ -14,10 +14,18 @@ export function href(lang: Lang, path: string): string {
   return path === "/" ? "/en" : `/en${path}`;
 }
 
-/** The Turkish-style path of the current address: "/en/about" -> "/about". */
+/** The pages that exist in both languages. */
+export const ROUTES = ["/", "/about", "/designs", "/videos"] as const;
+
+/**
+ * The Turkish-style path of the current page: "/en/about" -> "/about".
+ * Only known pages come back; anything else (a 404 address such as
+ * "//other.site") becomes "/", so links built from it stay on this site.
+ */
 export function basePath(pathname: string): string {
-  if (pathname === "/en" || pathname === "/en/") return "/";
-  return pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
+  const path = pathname === "/en" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
+  const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  return (ROUTES as readonly string[]).includes(clean) ? clean : "/";
 }
 
 /** Title, description and the links search engines use to pair the two languages. */

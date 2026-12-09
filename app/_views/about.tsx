@@ -1,4 +1,4 @@
-import Shell from "../_components/shell";
+import PageHero from "../_components/page-hero";
 import { contact, socials } from "../_components/contact";
 import { pageMeta, type Lang } from "../_i18n";
 
@@ -195,128 +195,125 @@ export default function AboutPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
 
   return (
-    <Shell>
-      <article className="py-10 sm:py-14 md:py-16">
-        <header className="mb-10 sm:mb-12">
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.4em] text-red uppercase">{t.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
-            <span className="mark mark--pink">{t.mark}</span>
-            {t.line1}
-            <br /> {t.line2}
-          </h2>
-          <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted leading-relaxed">{t.intro}</p>
-        </header>
+    <>
+      <PageHero eyebrow={t.eyebrow} lead={t.intro}>
+        <span className="mark mark--pink">{t.mark}</span>
+        {t.line1}
+        <br /> {t.line2}
+      </PageHero>
 
-        <Section title={t.sections.make}>
-          <p>{t.make}</p>
-        </Section>
+      <article className="page page--narrow pb-[clamp(104px,7vw,140px)]">
+        <Row title={t.sections.make}>
+          <p className="text-[clamp(17px,1.25vw,21px)] leading-relaxed">{t.make}</p>
+        </Row>
 
-        <Section title={t.sections.social}>
-          <ul className="space-y-2">
+        <Row title={t.sections.social}>
+          <ul className="space-y-3">
             {t.social.map((line) => (
-              <li key={line}>· {line}</li>
+              <Bullet key={line}>{line}</Bullet>
             ))}
-            <li>
-              · {t.sinePalace[0]}
+            <Bullet>
+              {t.sinePalace[0]}
               <strong>SinePalace</strong>
               {t.sinePalace[1]}
-            </li>
+            </Bullet>
           </ul>
-        </Section>
+        </Row>
 
-        <Section title={t.sections.experience}>
-          <div className="space-y-6">
+        <Row title={t.sections.experience}>
+          <div className="space-y-8">
             {t.jobs.map((job) => (
               <Job key={job.role} {...job} />
             ))}
           </div>
-        </Section>
+        </Row>
 
-        <Section title={t.sections.education}>
-          <div className="space-y-4">
+        <Row title={t.sections.education}>
+          <div className="space-y-5">
             {t.education.map((edu) => (
               <Edu key={edu.school} {...edu} />
             ))}
           </div>
-        </Section>
+        </Row>
 
-        <Section title={t.sections.skills}>
-          <Tags items={t.skills} />
-        </Section>
+        <Row title={t.sections.skills}>
+          <Chips items={t.skills} ink />
+        </Row>
 
-        <Section title={t.sections.tools}>
-          <Tags items={tools} muted />
-        </Section>
+        <Row title={t.sections.tools}>
+          <Chips items={tools} />
+        </Row>
 
-        <Section title={t.sections.awards}>
-          <ul className="divide-y divide-ink/10 border-y border-ink/10">
+        <Row title={t.sections.awards}>
+          <ul className="space-y-4">
             {t.awards.map(([year, text]) => (
-              <li key={text} className="flex flex-col gap-1 sm:flex-row sm:gap-6 py-3">
-                <span className="font-mono text-sm text-red sm:w-14 shrink-0">{year}</span>
-                <span className="text-ink">{text}</span>
+              <li key={text} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+                <span className="shrink-0 text-2xl font-black tracking-tight text-red sm:w-20">{year}</span>
+                <span>{text}</span>
               </li>
             ))}
           </ul>
-        </Section>
+        </Row>
 
-        <Section title={t.sections.languages}>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
+        <Row title={t.sections.languages}>
+          <ul className="flex flex-wrap gap-x-10 gap-y-3">
             {t.languages.map(([name, level]) => (
               <li key={name} className="flex items-baseline gap-2">
-                <span className="font-semibold">{name}</span>
-                <span className="text-sm text-muted">— {level}</span>
+                <span className="text-lg font-bold">{name}</span>
+                <span className="font-mono text-sm text-muted">{level}</span>
               </li>
             ))}
           </ul>
-        </Section>
+        </Row>
 
-        <Section title={t.sections.contact}>
-          <ul className="space-y-2 text-ink">
+        <Row title={t.sections.contact}>
+          <ul className="space-y-3">
             <ContactRow label={t.email}>
-              <a
-                className="underline decoration-yellow decoration-4 underline-offset-4 hover:text-red break-all"
-                href={`mailto:${contact.email}`}
-              >
+              <a className="link-underline break-all font-medium" href={`mailto:${contact.email}`}>
                 {contact.email}
               </a>
             </ContactRow>
             <ContactRow label={t.location}>{contact.location[lang]}</ContactRow>
             {socials.map((s) => (
               <ContactRow key={s.href} label={s.label.split(" · ")[0]}>
-                <a
-                  className="underline decoration-yellow decoration-4 underline-offset-4 hover:text-red"
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className="link-underline font-medium" href={s.href} target="_blank" rel="noopener noreferrer">
                   {s.label.split(" · ")[1] ?? s.href.replace("https://", "")}
                 </a>
               </ContactRow>
             ))}
           </ul>
-        </Section>
+        </Row>
       </article>
-    </Shell>
+    </>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10 sm:mt-12">
-      <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.3em] text-muted mb-4">{title}</h3>
-      <div className="text-ink leading-relaxed">{children}</div>
+    <section className="about-row">
+      <h2>{title}</h2>
+      <div>{children}</div>
     </section>
+  );
+}
+
+function Bullet({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span aria-hidden className="font-black text-red">·</span>
+      <span>{children}</span>
+    </li>
   );
 }
 
 function Job({ role, org, bullets }: Job) {
   return (
-    <div className="border-l-2 border-blue pl-4 sm:pl-5">
-      <h4 className="text-lg font-bold text-ink">{role}</h4>
-      <p className="text-sm text-muted">{org}</p>
-      <ul className="mt-3 space-y-1.5 text-ink">
+    <div className="border-l-4 border-blue pl-5">
+      <h3 className="text-xl font-extrabold tracking-tight">{role}</h3>
+      <p className="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-muted">{org}</p>
+      <ul className="mt-3 space-y-2">
         {bullets.map((b) => (
-          <li key={b}>· {b}</li>
+          <Bullet key={b}>{b}</Bullet>
         ))}
       </ul>
     </div>
@@ -325,24 +322,21 @@ function Job({ role, org, bullets }: Job) {
 
 function Edu({ year, school, detail }: Edu) {
   return (
-    <div className="flex flex-col sm:flex-row sm:gap-6">
-      <span className="font-mono text-sm text-red sm:w-32 shrink-0">{year}</span>
+    <div className="flex flex-col gap-1 sm:flex-row sm:gap-6">
+      <span className="shrink-0 font-mono text-sm text-red sm:w-32 sm:pt-1">{year}</span>
       <div>
-        <p className="font-semibold">{school}</p>
-        <p className="text-muted text-sm">{detail}</p>
+        <p className="text-lg font-bold">{school}</p>
+        <p className="text-sm text-muted">{detail}</p>
       </div>
     </div>
   );
 }
 
-function Tags({ items, muted = false }: { items: string[]; muted?: boolean }) {
+function Chips({ items, ink = false }: { items: string[]; ink?: boolean }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-3">
       {items.map((s) => (
-        <li
-          key={s}
-          className={muted ? "border border-ink/15 px-3 py-1 text-sm text-muted" : "bg-ink text-paper px-3 py-1 text-sm"}
-        >
+        <li key={s} className={`chip ${ink ? "chip--ink" : ""}`}>
           {s}
         </li>
       ))}
@@ -352,8 +346,8 @@ function Tags({ items, muted = false }: { items: string[]; muted?: boolean }) {
 
 function ContactRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
-      <span className="font-mono text-[11px] uppercase tracking-widest text-muted sm:w-24 shrink-0">{label}</span>
+    <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+      <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-muted sm:w-28">{label}</span>
       <span>{children}</span>
     </li>
   );

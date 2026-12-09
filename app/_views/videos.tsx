@@ -1,4 +1,4 @@
-import Shell from "../_components/shell";
+import PageHero, { SectionHead } from "../_components/page-hero";
 import { pageMeta, type Lang, type Text } from "../_i18n";
 
 const copy = {
@@ -96,7 +96,7 @@ const portrait: Video[] = [
   },
 ];
 
-function VideoCard({ video, lang }: { video: Video; lang: Lang }) {
+function VideoCard({ video, lang, onInk = false }: { video: Video; lang: Lang; onInk?: boolean }) {
   const src = `/media/videos/${video.slug}.mp4`;
   const poster = `/media/videos/${video.slug}.webp`;
   const aspect = video.orientation === "landscape" ? "aspect-video" : "aspect-[9/16]";
@@ -104,7 +104,7 @@ function VideoCard({ video, lang }: { video: Video; lang: Lang }) {
 
   return (
     <figure>
-      <div className={`relative overflow-hidden border border-ink/15 bg-ink ${aspect}`}>
+      <div className={`frame ${aspect}`}>
         {video.autoplay ? (
           <video
             className="h-full w-full object-cover"
@@ -129,9 +129,9 @@ function VideoCard({ video, lang }: { video: Video; lang: Lang }) {
           </video>
         )}
       </div>
-      <figcaption className="mt-3">
-        <p className="font-bold tracking-tight">{title}</p>
-        <p className="text-sm text-muted">{video.caption[lang]}</p>
+      <figcaption className="mt-4">
+        <p className={`font-bold tracking-tight ${onInk ? "text-white" : ""}`}>{title}</p>
+        <p className={`text-sm ${onInk ? "text-white/75" : "text-muted"}`}>{video.caption[lang]}</p>
       </figcaption>
     </figure>
   );
@@ -139,52 +139,39 @@ function VideoCard({ video, lang }: { video: Video; lang: Lang }) {
 
 export default function VideosPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const count = (n: number) => `${String(n).padStart(2, "0")} ${t.count}`;
 
   return (
-    <Shell>
-      <div className="py-10 sm:py-14 md:py-16">
-        <header className="mb-10 sm:mb-12">
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.4em] text-red uppercase">{t.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
-            <span className="mark mark--pink">{t.mark}</span> {t.rest}
-          </h2>
-        </header>
+    <>
+      <PageHero eyebrow={t.eyebrow}>
+        <span className="mark mark--pink">{t.mark}</span> {t.rest}
+      </PageHero>
 
-        <div className="space-y-16 sm:space-y-20">
-          <section>
-            <SectionTitle title={t.promo} count={landscape.length} unit={t.count} />
-            <ul className="grid gap-8 sm:gap-10">
-              {landscape.map((v) => (
-                <li key={v.slug}>
-                  <VideoCard video={v} lang={lang} />
-                </li>
-              ))}
-            </ul>
-          </section>
+      <section className="page pb-[clamp(64px,6vw,120px)]">
+        <SectionHead eyebrow={count(landscape.length)} title={t.promo} />
+        <ul className="grid gap-x-[clamp(20px,2vw,36px)] gap-y-12 md:grid-cols-2">
+          {landscape.map((v) => (
+            <li key={v.slug}>
+              <VideoCard video={v} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <section>
-            <SectionTitle title="Reels" count={portrait.length} unit={t.count} />
-            <ul className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-              {portrait.map((v) => (
-                <li key={v.slug}>
-                  <VideoCard video={v} lang={lang} />
-                </li>
-              ))}
-            </ul>
-          </section>
+      <section className="overflow-x-clip pb-[clamp(104px,7vw,140px)]">
+        <div className="page">
+          <SectionHead eyebrow={count(portrait.length)} title="Reels" />
         </div>
-      </div>
-    </Shell>
-  );
-}
-
-function SectionTitle({ title, count, unit }: { title: string; count: number; unit: string }) {
-  return (
-    <div className="mb-6 flex items-end justify-between gap-4 border-b border-ink/15 pb-3">
-      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h3>
-      <span className="font-mono text-[11px] sm:text-xs text-muted">
-        {String(count).padStart(2, "0")} {unit}
-      </span>
-    </div>
+        <div className="reel-band">
+          <ul className="grid grid-cols-2 gap-x-[clamp(14px,1.6vw,28px)] gap-y-10 lg:grid-cols-4">
+            {portrait.map((v) => (
+              <li key={v.slug}>
+                <VideoCard video={v} lang={lang} onInk />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

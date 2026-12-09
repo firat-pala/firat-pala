@@ -293,6 +293,136 @@ body {
   color: var(--red);
 }
 
+/* In the components layer so Tailwind utilities on the same element win. */
+@layer components {
+  /* ---- Inner pages: the home page's language carried over ---- */
+  .page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 max(16px, 4vw);
+  }
+  .page--narrow { max-width: 1120px; }
+  .page-hero {
+    text-align: center;
+    padding: clamp(36px, 2.6vw, 60px) 16px clamp(48px, 4.5vw, 88px);
+  }
+  .h-page {
+    margin-top: 18px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    font-size: clamp(38px, 9vw, 64px);
+  }
+  .h-section {
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-size: clamp(32px, 3.3vw, 62px);
+  }
+  .section-head {
+    margin-bottom: clamp(26px, 2.4vw, 44px);
+  }
+  .section-head .eyebrow { display: block; margin-bottom: 12px; }
+  .section-head p { margin-top: 10px; max-width: 46rem; color: var(--muted); }
+
+  /* A piece of work: square, hard shadow, the picture grows 4% on hover. */
+  .frame {
+    display: block;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 6px 6px 0 var(--shadow);
+    transition: box-shadow 0.2s, translate 0.2s, rotate 0.2s;
+  }
+  .frame > img,
+  .frame > video {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: scale 0.5s;
+  }
+  .frame > video { height: 100%; } /* fills its aspect-ratio box */
+  .frame:hover {
+    box-shadow: 9px 9px 0 rgba(0, 0, 0, 0.3);
+  }
+  .frame:hover > img {
+    scale: 1.04;
+  }
+
+  /* Single posts: pasted on a wall, neighbours lean opposite ways. */
+  .wall > li:nth-child(odd) .frame { rotate: -1.5deg; }
+  .wall > li:nth-child(even) .frame { rotate: 1.5deg; }
+  .wall > li .frame:hover { rotate: 0deg; translate: 0 -3px; }
+
+  /* Section links and skill chips: square, outlined, hard shadow. */
+  .chip {
+    display: inline-block;
+    padding: 7px 13px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition: background 0.2s, translate 0.2s, box-shadow 0.2s;
+  }
+  a.chip:hover {
+    background: var(--yellow);
+    translate: 0 -2px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+  }
+  .chip--ink {
+    color: #fff;
+    background: var(--ink);
+  }
+
+  /* Reels run inside a film band, the identity's signature, straight so the
+     players stay easy to use. */
+  .reel-band {
+    position: relative;
+    margin: 0 -2vw;
+    padding: 60px max(16px, 4vw);
+    background: var(--ink);
+    rotate: -1.4deg;
+  }
+  .reel-band::before,
+  .reel-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, transparent 0 11px, #fff 11px 35px, transparent 35px 46px);
+  }
+  .reel-band::before { top: 18px; }
+  .reel-band::after { bottom: 18px; }
+  .reel-band > ul {
+    max-width: 1440px;
+    margin: 0 auto;
+    rotate: 1.4deg;
+  }
+
+  /* About: section title on the left, content on the right, a heavy rule between. */
+  .about-row {
+    display: grid;
+    gap: 14px 48px;
+    padding: clamp(28px, 2.6vw, 44px) 0;
+    border-top: 2px solid var(--ink);
+  }
+  .about-row > h2 {
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-size: clamp(24px, 2.1vw, 36px);
+  }
+  @media (min-width: 901px) {
+    .h-page { font-size: clamp(40px, 4.4vw, 88px); }
+    .about-row { grid-template-columns: minmax(220px, 1fr) 2.4fr; }
+  }
+}
+
 @media (max-width: 900px) {
   .pattern::before {
     background-size: 1100px 220px;

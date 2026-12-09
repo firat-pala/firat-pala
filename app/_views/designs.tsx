@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Shell from "../_components/shell";
+import PageHero, { SectionHead } from "../_components/page-hero";
 import { pageMeta, type Lang, type Text } from "../_i18n";
 
 const copy = {
@@ -424,70 +424,62 @@ export default function DesignsPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
 
   return (
-    <Shell>
-      <div className="py-10 sm:py-14 md:py-16">
-        <header className="mb-10 sm:mb-12">
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.4em] text-red uppercase">{t.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
-            {t.before} <span className="mark mark--pink">{t.mark}</span>
-            {t.after && ` ${t.after}`}
-          </h2>
-        </header>
+    <>
+      <PageHero eyebrow={t.eyebrow}>
+        {t.before} <span className="mark mark--pink">{t.mark}</span>
+        {t.after && ` ${t.after}`}
+      </PageHero>
 
-        <nav
-          aria-label={t.sections}
-          className="mb-10 sm:mb-12 flex flex-wrap gap-2 border-y border-ink/10 py-4 text-xs sm:text-sm"
-        >
+      <nav aria-label={t.sections} className="page -mt-4 mb-[clamp(56px,5vw,96px)]">
+        <ul className="flex flex-wrap justify-center gap-3">
           {sections.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="px-3 py-1 border border-ink/15 hover:border-blue hover:bg-blue hover:text-white transition-colors"
-            >
-              {s.title[lang]}
-            </a>
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="chip">
+                {s.title[lang]}
+              </a>
+            </li>
           ))}
-        </nav>
+        </ul>
+      </nav>
 
-        <div className="space-y-16 sm:space-y-20">
-          {sections.map((section) => {
-            const grid = section.grid ?? GRID_1;
-            return (
-              <section key={section.id} id={section.id} className="scroll-mt-24">
-                <div className="mb-6 flex flex-col gap-2 border-b border-ink/15 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{section.title[lang]}</h3>
-                    {section.intro && (
-                      <p className="mt-1 text-sm sm:text-base text-muted max-w-2xl">{section.intro[lang]}</p>
-                    )}
-                  </div>
-                  <span className="font-mono text-[11px] sm:text-xs text-muted">
-                    {String(section.items.length).padStart(2, "0")} {t.count}
-                  </span>
-                </div>
+      <div className="page space-y-[clamp(72px,6.5vw,128px)] pb-[clamp(104px,7vw,140px)]">
+        {sections.map((section) => {
+          const grid = section.grid ?? GRID_1;
+          const single = grid === GRID_1;
+          return (
+            <section key={section.id} id={section.id} className="scroll-mt-8">
+              <SectionHead
+                eyebrow={`${String(section.items.length).padStart(2, "0")} ${t.count}`}
+                title={section.title[lang]}
+                intro={section.intro?.[lang]}
+              />
 
-                <ul className={`grid gap-4 sm:gap-6 ${grid}`}>
-                  {section.items.map((item) => (
-                    <li key={item.src} className="group">
-                      <div className="relative overflow-hidden border border-ink/15">
-                        <Image
-                          src={item.src}
-                          alt={item.alt[lang]}
-                          width={item.w}
-                          height={item.h}
-                          className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
-                          sizes={grid === GRID_1 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 20vw, 50vw"}
-                        />
-                      </div>
-                      {item.caption && <p className="mt-2 text-sm text-muted">{item.caption[lang]}</p>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
+              <ul
+                className={
+                  single
+                    ? "mx-auto grid max-w-[1200px] gap-[clamp(36px,3.4vw,60px)]"
+                    : `wall grid gap-x-[clamp(16px,2vw,36px)] gap-y-[clamp(28px,2.6vw,48px)] ${grid}`
+                }
+              >
+                {section.items.map((item) => (
+                  <li key={item.src}>
+                    <div className="frame">
+                      <Image
+                        src={item.src}
+                        alt={item.alt[lang]}
+                        width={item.w}
+                        height={item.h}
+                        sizes={single ? "(min-width: 1300px) 1200px, 92vw" : "(min-width: 768px) 22vw, 46vw"}
+                      />
+                    </div>
+                    {item.caption && <p className="mt-4 text-sm text-muted">{item.caption[lang]}</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
-    </Shell>
+    </>
   );
 }
