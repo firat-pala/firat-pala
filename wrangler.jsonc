@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Static site only: `next build` writes the export to out/, Workers serves it as assets.
+  "name": "firat-pala",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./out",
+    // /about serves about.html; unknown paths get the exported 404 page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "firatpala.com", "custom_domain": true },
+    { "pattern": "www.firatpala.com", "custom_domain": true }
+  ]
+}

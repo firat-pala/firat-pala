@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 docs/
+# raw source archives (videos/images are re-encoded into public/)
+*.zip
+
+# cloudflare
+.wrangler

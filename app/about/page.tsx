@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Shell from "../_components/shell";
+import { contact, socials } from "../_components/contact";
 
 export const metadata: Metadata = {
-  title: "About — Fırat Pala",
+  title: "Hakkımda — Fırat Pala",
   description:
-    "About Fırat Pala — 2D Illustrator, Graphic, Motion and UI Designer.",
+    "Fırat Pala — 2D illüstratör, karakter tasarımcısı; grafik, motion ve UI tasarımcı.",
 };
 
 const skills = [
-  "Graphic Design",
-  "2D Illustration",
-  "2D Character Design",
-  "2D Animation",
-  "Video Editing",
+  "Grafik Tasarım",
+  "2D İllüstrasyon",
+  "2D Karakter Tasarımı",
+  "2D Animasyon",
+  "Video Kurgu",
   "Motion Graphics",
-  "Social Media Content",
-  "Creative Thinking",
+  "Sosyal Medya İçeriği",
 ];
 
 const tools = [
@@ -30,17 +30,17 @@ const tools = [
   "Krita",
 ];
 
-const wins = [
-  ["2019", "1st Place — two Graphic Design competitions"],
-  ["2019", "1st Place — high-school logo design"],
-  ["2021", "1st Place — Istanbul Arel University art contest"],
-  ["2022", "1st Place — EESTEC LC Istanbul monthly magazine"],
+const awards = [
+  ["2019", "İki grafik tasarım yarışmasında birincilik"],
+  ["2019", "Lise logo tasarım yarışmasında birincilik"],
+  ["2021", "İstanbul Arel Üniversitesi sanat yarışmasında birincilik"],
+  ["2022", "EESTEC LC Istanbul aylık dergi yarışmasında birincilik"],
 ];
 
 const languages = [
-  ["English", "C1"],
-  ["Turkish", "Native"],
-  ["Japanese", "A1"],
+  ["Türkçe", "Ana dil"],
+  ["İngilizce", "C1"],
+  ["Japonca", "A1"],
 ];
 
 export default function AboutPage() {
@@ -49,104 +49,98 @@ export default function AboutPage() {
       <article className="py-10 sm:py-14 md:py-16">
         <header className="mb-10 sm:mb-12">
           <p className="font-mono text-[11px] sm:text-xs tracking-[0.4em] text-red uppercase">
-            About
+            Hakkımda
           </p>
           <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
-            A decade of{" "}
-            <span className="marker marker--pink anim-wiggle">pens</span>,
-            pixels
-            <br /> and{" "}
-            <span className="marker marker--pink anim-wiggle">storytelling</span>
-            
+            <span className="mark mark--pink">Kalem</span>,
+            piksel
+            <br /> ve{" "}
+            hikâye
           </h2>
-          <p className="mt-6 max-w-2xl text-base sm:text-lg text-ink/75 leading-relaxed">
-            I&apos;m a qualified 2D Illustrator and Character Designer — also
-            a Graphic, Motion and UI Designer. I&apos;ve been creating visuals
-            for over twelve years, designing posters, banners, album covers, UI
-            interfaces, flyers, business cards, logos and award-winning
-            projects.
+          <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted leading-relaxed">
+            2D illüstratör ve karakter tasarımcısıyım; grafik, motion ve UI
+            tasarımı da yapıyorum. Afiş, banner, albüm kapağı, arayüz, broşür,
+            kartvizit ve logo tasarlıyorum. Çalışmalarım tasarım
+            yarışmalarında birincilik aldı.
           </p>
         </header>
 
-        <Section title="The Tree of Art">
+        <Section title="Neler yapıyorum">
           <p>
-            I&apos;ve been improving myself in every branch of visual art since
-            the first time I picked up a pen — designing memorable characters,
-            writing stories and building universes (a Blake Snyder fan),
-            animating in 2D, and editing videos that have racked up millions of
-            views.
+            Akılda kalan karakterler tasarlıyor, hikâye yazıp evrenler kuruyor,
+            2D animasyon yapıyor ve video kurguluyorum. Kurguladığım videoların
+            bir kısmı milyonlarca kez izlendi.
           </p>
         </Section>
 
-        <Section title="Social Media — 12 Years In">
+        <Section title="Sosyal medya">
           <ul className="space-y-2">
-            <li>· Grew a social media page to 30K followers.</li>
-            <li>· Content reshared by pages with millions of followers.</li>
-            <li>· Multiple posts and videos hitting millions of views.</li>
+            <li>· Bir sosyal medya sayfasını 30 bin takipçiye ulaştırdım.</li>
+            <li>· İçeriklerim milyonlarca takipçisi olan sayfalarda paylaşıldı.</li>
+            <li>· Birçok gönderim ve videom milyonlarca kez görüntülendi.</li>
             <li>
-              · Producing the cinema channel <strong>SinePalace</strong> — logo,
-              thumbnails, social posts, long & short-form videos.
+              · <strong>SinePalace</strong> sinema kanalının logosunu, kapak
+              görsellerini, sosyal medya gönderilerini, uzun ve kısa videolarını
+              üretiyorum.
             </li>
           </ul>
         </Section>
 
-        <Section title="Professional Experience">
+        <Section title="Deneyim">
           <div className="space-y-6">
             <Job
-              role="Graphic Design Intern"
-              org="İstanbul Arel University — Corporate Communications Office"
+              role="Grafik Tasarım Stajyeri"
+              org="İstanbul Arel Üniversitesi — Kurumsal İletişim Ofisi"
               bullets={[
-                "Designed social posts, flyers, logos, t-shirts, posters, annual reports, yearbooks, and signage.",
-                "Shifted from solo work to fluid collaboration inside a creative team.",
-                "Kept contributing to office projects after the internship ended.",
+                "Sosyal medya gönderileri, broşür, logo, tişört, afiş, faaliyet raporu, yıllık ve yönlendirme tabelaları tasarladım.",
+                "Yaratıcı bir ekibin içinde, ortak projelerde çalıştım.",
+                "Staj bittikten sonra da ofisin projelerine katkı vermeye devam ettim.",
               ]}
             />
             <Job
-              role="Freelance Designer — 10 Years"
-              org="Independent · Bionluk (5★ rated)"
+              role="Serbest Tasarımcı"
+              org="Bağımsız · Bionluk (5★)"
               bullets={[
-                "Visually striking pieces and memorable, iconic characters.",
-                "End-to-end client communication, briefs and revisions.",
-                "Top rating on the most prestigious freelance platform in Türkiye.",
+                "Müşteriler için illüstrasyon, karakter ve grafik tasarım işleri hazırlıyorum.",
+                "Brief, müşteri iletişimi ve revizyon süreçlerini baştan sona yürütüyorum.",
               ]}
             />
             <Job
-              role="Cinema Influencer"
-              org="SinePalace — Social Media"
+              role="Sinema İçerik Üreticisi"
+              org="SinePalace — Sosyal Medya"
               bullets={[
-                "Regular invites to exclusive premieres and press screenings:",
-                "UIP Türkiye · TME Films · Disney Studios Türkiye · Paribu Cineverse.",
+                "Özel galalara ve basın gösterimlerine düzenli olarak davet ediliyorum: UIP Türkiye, TME Films, Disney Studios Türkiye, Paribu Cineverse.",
               ]}
             />
           </div>
         </Section>
 
-        <Section title="Education">
+        <Section title="Eğitim">
           <div className="space-y-4">
             <Edu
               year="2021 – 2025"
               school="İstanbul Arel Üniversitesi"
-              detail="Faculty of Fine Arts — Animation & Cartoon"
+              detail="Güzel Sanatlar Fakültesi — Çizgi Film ve Animasyon"
             />
             <Edu
               year="2016 – 2020"
               school="Beylikdüzü Mesleki ve Teknik Anadolu Lisesi"
-              detail="Public Relations & Organization"
+              detail="Halkla İlişkiler ve Organizasyon"
             />
           </div>
         </Section>
 
-        <Section title="Skills">
+        <Section title="Yetenekler">
           <Tags items={skills} />
         </Section>
 
-        <Section title="Tools">
+        <Section title="Araçlar">
           <Tags items={tools} muted />
         </Section>
 
-        <Section title="A Habit of Winning">
+        <Section title="Ödüller">
           <ul className="divide-y divide-ink/10 border-y border-ink/10">
-            {wins.map(([year, text]) => (
+            {awards.map(([year, text]) => (
               <li
                 key={text}
                 className="flex flex-col gap-1 sm:flex-row sm:gap-6 py-3"
@@ -154,46 +148,46 @@ export default function AboutPage() {
                 <span className="font-mono text-sm text-red sm:w-14 shrink-0">
                   {year}
                 </span>
-                <span className="text-ink/80">{text}</span>
+                <span className="text-ink">{text}</span>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title="Languages">
+        <Section title="Diller">
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {languages.map(([lang, level]) => (
               <li key={lang} className="flex items-baseline gap-2">
                 <span className="font-semibold">{lang}</span>
-                <span className="text-sm text-ink/60">— {level}</span>
+                <span className="text-sm text-muted">— {level}</span>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title="Contact">
-          <ul className="space-y-2 text-ink/80">
-            <ContactRow label="Email">
+        <Section title="İletişim">
+          <ul className="space-y-2 text-ink">
+            <ContactRow label="E-posta">
               <a
                 className="underline decoration-yellow decoration-4 underline-offset-4 hover:text-red break-all"
-                href="mailto:huseyinfiratpala@gmail.com"
+                href={`mailto:${contact.email}`}
               >
-                huseyinfiratpala@gmail.com
+                {contact.email}
               </a>
             </ContactRow>
-            <ContactRow label="Phone">+90 553 428 70 93</ContactRow>
-            <ContactRow label="Location">Beylikdüzü / Istanbul</ContactRow>
-            <ContactRow label="Portfolio">
-              <a
-                className="underline decoration-yellow decoration-4 underline-offset-4 hover:text-red"
-                href="https://amazangel.artstation.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                amazangel.artstation.com
-              </a>
-            </ContactRow>
-            <ContactRow label="YouTube">firatflix · sinepalace</ContactRow>
+            <ContactRow label="Konum">{contact.location}</ContactRow>
+            {socials.map((s) => (
+              <ContactRow key={s.href} label={s.label.split(" · ")[0]}>
+                <a
+                  className="underline decoration-yellow decoration-4 underline-offset-4 hover:text-red"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {s.label.split(" · ")[1] ?? s.href.replace("https://", "")}
+                </a>
+              </ContactRow>
+            ))}
           </ul>
         </Section>
       </article>
@@ -210,10 +204,10 @@ function Section({
 }) {
   return (
     <section className="mt-10 sm:mt-12">
-      <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.3em] text-ink/50 mb-4">
+      <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.3em] text-muted mb-4">
         {title}
       </h3>
-      <div className="text-ink/80 leading-relaxed">{children}</div>
+      <div className="text-ink leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -230,8 +224,8 @@ function Job({
   return (
     <div className="border-l-2 border-blue pl-4 sm:pl-5">
       <h4 className="text-lg font-bold text-ink">{role}</h4>
-      <p className="text-sm text-ink/60">{org}</p>
-      <ul className="mt-3 space-y-1.5 text-ink/80">
+      <p className="text-sm text-muted">{org}</p>
+      <ul className="mt-3 space-y-1.5 text-ink">
         {bullets.map((b) => (
           <li key={b}>· {b}</li>
         ))}
@@ -256,7 +250,7 @@ function Edu({
       </span>
       <div>
         <p className="font-semibold">{school}</p>
-        <p className="text-ink/70 text-sm">{detail}</p>
+        <p className="text-muted text-sm">{detail}</p>
       </div>
     </div>
   );
@@ -270,7 +264,7 @@ function Tags({ items, muted = false }: { items: string[]; muted?: boolean }) {
           key={s}
           className={
             muted
-              ? "border border-ink/15 px-3 py-1 text-sm text-ink/75"
+              ? "border border-ink/15 px-3 py-1 text-sm text-muted"
               : "bg-ink text-paper px-3 py-1 text-sm"
           }
         >
@@ -290,7 +284,7 @@ function ContactRow({
 }) {
   return (
     <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
-      <span className="font-mono text-[11px] uppercase tracking-widest text-ink/50 sm:w-24 shrink-0">
+      <span className="font-mono text-[11px] uppercase tracking-widest text-muted sm:w-24 shrink-0">
         {label}
       </span>
       <span>{children}</span>
