@@ -102,7 +102,7 @@ body {
 }
 
 /* ---- Blue bands: header and closing, with a slanted edge facing the white.
-   The header pattern runs unmasked behind the logo (client's choice); the close fades it. ---- */
+   Both patterns run unmasked behind their content (client's choice). ---- */
 .band-top {
   position: relative;
   z-index: 3;
@@ -115,9 +115,6 @@ body {
   background: var(--blue);
   color: #fff;
   clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
-}
-.band-end .pattern {
-  mask-image: radial-gradient(ellipse 620px 300px at 50% 45%, rgba(0, 0, 0, 0) 55%, #000 100%);
 }
 
 @keyframes float {
@@ -273,9 +270,6 @@ body {
     background-size: 1100px 220px;
     right: -1100px;
     animation-name: drift-s;
-  }
-  .band-end .pattern {
-    mask-image: radial-gradient(ellipse 190px 150px at 50% 45%, rgba(0, 0, 0, 0.12) 50%, #000 100%);
   }
   .work-row {
     flex-wrap: wrap;
