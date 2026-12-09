@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Static site only: `next build` writes the export to out/, Workers serves it as assets.
   "name": "firat-pala",
+  // Fırat's Cloudflare account, which owns the firatpala.com zone.
+  "account_id": "7339123c18d1d58c4009b6acf2b077c0",
   "compatibility_date": "2026-12-09",
   "assets": {
     "directory": "./out",
