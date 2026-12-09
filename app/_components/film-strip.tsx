@@ -14,7 +14,16 @@ const SLIDE_MS = 500; // matches the .film-track transition
  * When it reaches the third copy it jumps back by one copy with the transition
  * off, so the loop never visibly rewinds.
  */
-export default function FilmStrip({ frames }: { frames: Frame[] }) {
+export default function FilmStrip({
+  frames,
+  href,
+  label,
+}: {
+  frames: Frame[];
+  /** Where the strip leads: the designs page in the page's language. */
+  href: string;
+  label: string;
+}) {
   const filmRef = useRef<HTMLAnchorElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +62,7 @@ export default function FilmStrip({ frames }: { frames: Frame[] }) {
   }, [frames.length]);
 
   return (
-    <Link ref={filmRef} href="/designs" className="film" aria-label="Tüm tasarımları gör">
+    <Link ref={filmRef} href={href} className="film" aria-label={label}>
       <div ref={trackRef} className="film-track" style={{ "--i": frames.length } as React.CSSProperties}>
         {[0, 1, 2].flatMap((copy) =>
           frames.map((f) => (

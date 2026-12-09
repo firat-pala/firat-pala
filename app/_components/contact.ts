@@ -1,7 +1,7 @@
 // One place for contact details: the footer and the About page both read it.
 export const contact = {
   email: "huseyinfiratpala@gmail.com",
-  location: "Beylikdüzü / İstanbul",
+  location: { tr: "Beylikdüzü / İstanbul", en: "Beylikdüzü, Istanbul" },
 };
 
 export const socials = [

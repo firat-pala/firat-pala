@@ -2,8 +2,29 @@
 
 import { useRef, useState } from "react";
 import { contact, socials } from "./contact";
+import type { Lang } from "../_i18n";
 
-export default function SiteFooter() {
+const copy = {
+  tr: {
+    before: "Anlatacak bir ",
+    mark: "hikâyen",
+    after: " mi var?",
+    copy: "E-POSTAYI KOPYALA",
+    copied: "KOPYALANDI",
+    place: "İstanbul, Türkiye",
+  },
+  en: {
+    before: "Got a ",
+    mark: "story",
+    after: " to tell?",
+    copy: "COPY EMAIL",
+    copied: "COPIED",
+    place: "Istanbul, Türkiye",
+  },
+};
+
+export default function SiteFooter({ lang }: { lang: Lang }) {
+  const t = copy[lang];
   const mailRef = useRef<HTMLParagraphElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -25,7 +46,9 @@ export default function SiteFooter() {
         style={{ paddingTop: "calc(64px + var(--cut))", paddingBottom: 104 }}
       >
         <h2 className="font-black leading-[1.05] tracking-[-0.03em] text-[clamp(32px,3.3vw,62px)]">
-          Anlatacak bir <span className="mark">hikâyen</span> mi var?
+          {t.before}
+          <span className="mark">{t.mark}</span>
+          {t.after}
         </h2>
         <p
           ref={mailRef}
@@ -38,7 +61,7 @@ export default function SiteFooter() {
           onClick={copyEmail}
           className="tag tag--red mt-[26px] text-[20px] px-[26px] py-[13px]"
         >
-          {copied ? "KOPYALANDI" : "E-POSTAYI KOPYALA"}
+          {copied ? t.copied : t.copy}
         </button>
         <ul className="mt-14 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/85">
           {socials.map((s) => (
@@ -55,7 +78,7 @@ export default function SiteFooter() {
           ))}
         </ul>
         <small className="mt-4 text-sm text-white/85">
-          © {new Date().getFullYear()} Fırat Pala · İstanbul, Türkiye
+          © {new Date().getFullYear()} Fırat Pala · {t.place}
         </small>
       </div>
     </footer>

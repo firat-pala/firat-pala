@@ -149,6 +149,34 @@ body {
   outline-offset: 4px;
 }
 
+/* Language switch, top right of the header band: the current language is a
+   yellow tag, the other one an outlined white tag that fills on hover. */
+.lang-switch {
+  position: absolute;
+  z-index: 1;
+  top: clamp(14px, 1.6vw, 28px);
+  right: max(14px, 3vw);
+  display: flex;
+  gap: 12px;
+}
+.lang-switch .tag {
+  font-family: var(--font-slackey), "Arial Black", cursive;
+  font-size: clamp(14px, 1vw, 18px);
+  padding: 6px 12px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.lang-switch__other {
+  color: #fff;
+  background: transparent;
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  rotate: 2deg;
+}
+.lang-switch__other:hover {
+  background: #fff;
+  color: var(--blue);
+}
+
 /* Slackey and Chelsea Market have no İ: draw its dot over a plain I. */
 .dotted-i {
   position: relative;
