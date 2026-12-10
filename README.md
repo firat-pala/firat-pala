@@ -1,8 +1,9 @@
 # Fırat Pala — portfolyo
 
-Fırat Pala'nın kişisel portfolyo sitesi: videolar, tasarımlar ve hakkında sayfası.
+Fırat Pala'nın kişisel portfolyo sitesi: İllüstrasyon, Tasarım, Video ve Hakkımda sayfaları. Türkçe kökte (`/`), İngilizce `/en` altında.
 
-- Next.js (App Router), Tailwind CSS 4, statik dışa aktarma (`output: "export"`)
+- Next.js (App Router), statik dışa aktarma (`output: "export"`). Tailwind yok: tasarımın kendi CSS'i `app/globals.css`
+- Tasarımın kaynağı `firat-pala-yeni-site.zip` içindeki `site/` (statik HTML). Sayfalar oradan birebir aktarıldı
 - Yayında: https://firatpala.com — Cloudflare Workers statik varlıklar (`wrangler.jsonc`), `out/` klasörü sunulur
 - Yayına almak: `npm run deploy` (önce `npx wrangler login`). Cloudflare'de dosya başına sınır 25 MiB
 
@@ -19,11 +20,16 @@ npm run build   # out/ klasörüne statik site
 
 | Ne | Dosya |
 |---|---|
-| Sayfa metinleri | `app/page.tsx`, `app/videos/page.tsx`, `app/designs/page.tsx`, `app/about/page.tsx` |
-| E-posta ve sosyal medya bağlantıları | `app/_components/contact.ts` |
-| Portfolyo sayfaları (16:9 WebP) | `public/portfolio/` |
-| Tekil tasarımlar | `public/media/designs/` |
-| Videolar ve kapak kareleri | `public/media/videos/` |
+| Sayfaların yapısı (İngilizce metinle) | `app/_views/home.tsx`, `illustration.tsx`, `design.tsx`, `video.tsx`, `about.tsx` |
+| Türkçe metinler (İngilizce metin anahtar) | `app/_content/tr.ts` |
+| Başlık ve açıklamalar (SEO) | `app/_content/meta.ts` |
+| Üst menü, alt bilgi, e-posta | `app/_components/site-header.tsx`, `site-footer.tsx`, `contact.ts` |
+| Kare değişimi, film şeridi, görüntüleyici, videolar | `app/_components/site-behaviors.tsx` |
+| Görseller (her işin `-s` küçük hâli de var) | `public/img/works/` |
+| Videolar ve kapak kareleri | `public/video/` |
+| Eski adreslerden yönlendirme | `public/_redirects` |
+
+Yeni bir metin eklerken İngilizcesini sayfaya `x("...")` ile yazın, Türkçesini `app/_content/tr.ts` dosyasına aynı anahtarla ekleyin. Karşılığı olmayan metin İngilizce kalır. Etiketlerde (Slackey) `ğ` ve `ş` yok: bu harfleri içermeyen sözcük seçin.
 
 ## Yeni medya eklerken
 

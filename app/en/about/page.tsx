@@ -1,7 +1,8 @@
-import AboutPage, { aboutMeta } from "../../_views/about";
+import AboutMain from "../../_views/about";
+import { meta } from "../../_content/meta";
 
-export const metadata = aboutMeta("en");
+export const metadata = meta("en", "/about");
 
 export default function Page() {
-  return <AboutPage lang="en" />;
+  return <AboutMain lang="en" />;
 }

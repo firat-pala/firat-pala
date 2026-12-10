@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RootDocument from "./_components/root-document";
-import PageHero from "./_components/page-hero";
 import { SITE_URL } from "./_i18n";
 
 // Two root layouts, (tr) and en, leave no single layout to wrap a 404 in, so
@@ -16,24 +15,34 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <RootDocument lang="tr">
-      <PageHero eyebrow="404">
-        Bu <span className="mark mark--pink">kare</span> boş.
-      </PageHero>
-      <div className="page -mt-6 grid gap-10 pb-[clamp(104px,7vw,140px)] text-center">
-        <div>
-          <p className="text-muted">Aradığın sayfa yok ya da taşınmış.</p>
-          <Link href="/" className="link-underline mt-2 inline-block font-medium">
-            Ana sayfaya dön
-          </Link>
-        </div>
-        <div lang="en">
-          <p className="text-2xl font-black tracking-tight">This frame is empty.</p>
-          <p className="mt-2 text-muted">The page you were looking for doesn&apos;t exist or has moved.</p>
-          <Link href="/en" className="link-underline mt-2 inline-block font-medium">
-            Back to the home page
-          </Link>
-        </div>
-      </div>
+      <main>
+        <section className="open yellow">
+          <div className="pat"></div>
+          <div className="open-in">
+            <p className="hello">404</p>
+            <h2>
+              Bu <span className="mark">kare</span> boş.
+            </h2>
+            <p className="lead">Aradığın sayfa yok ya da taşınmış.</p>
+            <h2 lang="en" style={{ marginTop: "clamp(30px,3vw,60px)" }}>
+              This <span className="mark">frame</span> is empty.
+            </h2>
+            <p className="lead" lang="en">
+              The page you were looking for doesn&apos;t exist or has moved.
+            </p>
+            <ul className="strips">
+              <li className="s-blue">
+                <Link href="/">Ana sayfa</Link>
+              </li>
+              <li className="s-red">
+                <Link href="/en" lang="en">
+                  Home page
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
     </RootDocument>
   );
 }

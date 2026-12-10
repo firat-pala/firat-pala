@@ -1,7 +1,8 @@
-import Home, { homeMeta } from "../_views/home";
+import HomeMain from "../_views/home";
+import { meta } from "../_content/meta";
 
-export const metadata = homeMeta("en");
+export const metadata = meta("en", "/");
 
 export default function Page() {
-  return <Home lang="en" />;
+  return <HomeMain lang="en" />;
 }
