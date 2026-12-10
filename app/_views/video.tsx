@@ -83,12 +83,6 @@ export default function VideoMain({ lang }: { lang: Lang }) {
               </span>
             </button>
           </div>
-          {/* Sixth place, kept for the next short: copy one of the blocks above in its place. */}
-          <div className="v soon" style={{"--ar": ".5625"} as CSSProperties}>
-            <span className="tag y">
-              {tag(x("Coming soon"))}
-            </span>
-          </div>
         </div>
         <div className="v wide" style={{"--ar": "1.7778"} as CSSProperties}>
           <video src="/video/sinepalace-posts.mp4" poster="/video/sinepalace-posts.webp" autoPlay muted loop playsInline aria-label={x("SinePalace posts in motion")}></video>

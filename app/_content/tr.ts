@@ -180,7 +180,6 @@ export const tr: Record<string, string> = {
   "Play SinePalace short about character flaws": "Oynat: Karakter kusurları üzerine SinePalace kısa videosu",
   "SinePalace short, Dexter review": "SinePalace kısa videosu, Dexter incelemesi",
   "Play SinePalace short, Dexter review": "Oynat: SinePalace kısa videosu, Dexter incelemesi",
-  "Coming soon": "Yakında",
   "SinePalace posts in motion": "Hareketli SinePalace gönderileri",
   "CinePersona product video": "CinePersona ürün videosu",
   "Play CinePersona product video": "Oynat: CinePersona ürün videosu",
