@@ -67,8 +67,23 @@ export default function VideoMain({ lang }: { lang: Lang }) {
               </span>
             </button>
           </div>
-          {/* Place for the fourth short. When it is ready, add video/short-4.mp4 and video/short-4.webp, then replace the next line with:
-      <div class="v" style="--ar:0.5625"><video src="video/short-4.mp4" poster="video/short-4.webp" preload="none" playsinline aria-label="SinePalace short"></video><button class="play" aria-label="Play SinePalace short"><span class="tag r">Play</span></button></div> */}
+          <div className="v" style={{"--ar": "0.5625"} as CSSProperties}>
+            <video src="/video/it-welcome-to-derry.mp4" poster="/video/it-welcome-to-derry.webp" preload="none" playsInline aria-label={x("SinePalace short, IT: Welcome to Derry")}></video>
+            <button className="play" aria-label={x("Play SinePalace short, IT: Welcome to Derry")}>
+              <span className="tag r">
+                {tag(x("Play"))}
+              </span>
+            </button>
+          </div>
+          <div className="v" style={{"--ar": "0.5625"} as CSSProperties}>
+            <video src="/video/the-mist.mp4" poster="/video/the-mist.webp" preload="none" playsInline aria-label={x("SinePalace short, The Mist")}></video>
+            <button className="play" aria-label={x("Play SinePalace short, The Mist")}>
+              <span className="tag r">
+                {tag(x("Play"))}
+              </span>
+            </button>
+          </div>
+          {/* Sixth place, kept for the next short: copy one of the blocks above in its place. */}
           <div className="v soon" style={{"--ar": ".5625"} as CSSProperties}>
             <span className="tag y">
               {tag(x("Coming soon"))}

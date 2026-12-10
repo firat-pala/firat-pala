@@ -239,4 +239,8 @@ export const tr: Record<string, string> = {
   "Contact": "İletişim",
   "Location": "Konum",
   "Beylikdüzü, Istanbul": "Beylikdüzü, İstanbul",
+  "SinePalace short, IT: Welcome to Derry": "SinePalace kısa videosu, IT: Welcome to Derry",
+  "Play SinePalace short, IT: Welcome to Derry": "Oynat: SinePalace kısa videosu, IT: Welcome to Derry",
+  "SinePalace short, The Mist": "SinePalace kısa videosu, The Mist",
+  "Play SinePalace short, The Mist": "Oynat: SinePalace kısa videosu, The Mist",
 };

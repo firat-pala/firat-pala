@@ -136,7 +136,8 @@ h2+h3.tag{margin-top:0}
 .reel.flip .lead-v{order:3}.reel h2{margin-bottom:clamp(20px,2.6vw,50px)}
 .v .play:hover .tag{translate:0 -3px;box-shadow:9px 9px 0 rgba(0,0,0,.3)}
 .v.on .play{display:none}
-.shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}.v.wide{margin-top:var(--g)}
+/* SinePalace has five shorts: three larger columns, the sixth place says what is coming. */
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}.v.wide{margin-top:var(--g)}
 .v.soon{display:grid;place-items:center;background:var(--ink) url(/img/desen-murekkep.svg) 50% 50%/1100px 220px}.v.soon .tag{font-size:clamp(15px,1.5vw,28px);padding:.5em .95em}
 
 /* viewer */
